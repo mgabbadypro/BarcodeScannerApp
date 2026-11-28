@@ -34,6 +34,7 @@ import com.google.mlkit.vision.common.InputImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -113,7 +114,6 @@ class MainActivity : AppCompatActivity() {
                 Barcode.FORMAT_CODE_93,
                 Barcode.FORMAT_CODE_128,
                 Barcode.FORMAT_ITF,
-                Barcode.FORMAT_ISBN
             )
             .enableAllPotentialBarcodes()
             .build()

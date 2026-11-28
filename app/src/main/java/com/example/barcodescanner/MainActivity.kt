@@ -206,7 +206,7 @@ class MainActivity : AppCompatActivity() {
 
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
-                        val barcodes = barcodeScanner?.process(image).await()
+                        val barcodes = barcodeScanner?.process(image)?.await()
                         if (barcodes != null && barcodes.isNotEmpty()) {
                             val barcode = barcodes[0]
                             hasScanned = true

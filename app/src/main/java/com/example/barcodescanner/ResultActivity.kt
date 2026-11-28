@@ -16,7 +16,7 @@ import androidx.core.content.ContextCompat
 import com.example.barcodescanner.model.BarcodeResult
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.mlkit.vision.barcode.Barcode
+import com.google.mlkit.vision.barcode.common.Barcode
 
 class ResultActivity : AppCompatActivity() {
 
@@ -113,7 +113,7 @@ class ResultActivity : AppCompatActivity() {
             setCardElevation(2f)
             radius = 12f
             strokeColor = ContextCompat.getColor(this@ResultActivity, R.color.divider)
-            strokeWidth = 1f
+            strokeWidth = 1
             setPadding(16, 16, 16, 16)
         }
 
@@ -137,7 +137,7 @@ class ResultActivity : AppCompatActivity() {
             textSize = 14f
             setTextColor(ContextCompat.getColor(this@ResultActivity, R.color.text_primary))
             setPadding(0, 4, 0, 0)
-            isTextSelectable = true
+            setTextIsSelectable(true)
             // Auto-link URLs, phones, emails
             Linkify.addLinks(this, Linkify.ALL)
         }

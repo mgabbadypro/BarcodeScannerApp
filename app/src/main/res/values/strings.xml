@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">ماسح الباركود</string>
+    <string name="app_name_short">Barcode Scanner</string>
+
+    <!-- Camera Screen -->
+    <string name="scan_title">وجه الكاميرا نحو الباركود</string>
+    <string name="scan_subtitle">سيتم التعرف على الباركود تلقائياً</string>
+    <string name="flash_on">تشغيل الفلاش</string>
+    <string name="flash_off">إيقاف الفلاش</string>
+    <string name="switch_camera">تبديل الكاميرا</string>
+    <string name="scanning">جاري المسح…</string>
+    <string name="scan_success">تم التعرف على الباركود!</string>
+    <string name="permission_camera_title">إذن الكاميرا مطلوب</string>
+    <string name="permission_camera_message">يحتاج التطبيق للوصول للكاميرا لمسح الباركود. يرجى منح الإذن من الإعدادات.</string>
+    <string name="permission_grant">منح الإذن</string>
+    <string name="permission_deny">إلغاء</string>
+
+    <!-- Result Screen -->
+    <string name="result_title">بيانات الباركود</string>
+    <string name="result_format">الصيغة</string>
+    <string name="result_content">المحتوى</string>
+    <string name="result_raw_bytes">البيانات الخام (بايت)</string>
+    <string name="result_corner_points">نقاط الزوايا</string>
+    <string name="result_email">بريد إلكتروني</string>
+    <string name="result_phone">رقم هاتف</string>
+    <string name="result_url">رابط</string>
+    <string name="result_wifi">شبكة واي فاي</string>
+    <string name="result_contact">جهة اتصال</string>
+    <string name="result_calendar">حدث تقويم</string>
+    <string name="result_sms">رسالة SMS</string>
+    <string name="result_geo">موقع جغرافي</string>
+    <string name="result_driver_license">رخصة قيادة</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ!</string>
+    <string name="share">مشاركة</string>
+    <string name="scan_again">مسح باركود آخر</string>
+    <string name="no_data">لا توجد بيانات</string>
+    <string name="unknown_format">غير معروف</string>
+
+    <!-- Barcode Formats -->
+    <string name="format_qr_code">QR Code</string>
+    <string name="format_data_matrix">Data Matrix</string>
+    <string name="format_pdf417">PDF417</string>
+    <string name="format_aztec">Aztec</string>
+    <string name="format_ean13">EAN-13</string>
+    <string name="format_ean8">EAN-8</string>
+    <string name="format_upc_a">UPC-A</string>
+    <string name="format_upc_e">UPC-E</string>
+    <string name="format_codabar">Codabar</string>
+    <string name="format_code39">Code 39</string>
+    <string name="format_code93">Code 93</string>
+    <string name="format_code128">Code 128</string>
+    <string name="format_itf">ITF</string>
+    <string name="format_isbn">ISBN</string>
+
+    <!-- Error Messages -->
+    <string name="error_camera_unavailable">الكاميرا غير متاحة</string>
+    <string name="error_scan_failed">فشل في المسح، حاول مرة أخرى</string>
+    <string name="error_no_barcode_found">لم يتم العثور على باركود</string>
+
+    <!-- Accessibility -->
+    <string name="desc_scan_area">منطقة المسح</string>
+    <string name="desc_flash_toggle">تبديل الفلاش</string>
+    <string name="desc_camera_switch">تبديل الكاميرا</string>
+    <string name="desc_result_card">بطاقة نتيجة المسح</string>
+</resources>

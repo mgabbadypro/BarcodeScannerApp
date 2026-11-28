@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dark overlay -->
+    <item android:drawable="@color/scanner_background" />
+
+    <!-- Transparent scan area (hole in the middle) -->
+    <item
+        android:id="@+id/scan_area"
+        android:left="40dp"
+        android:right="40dp"
+        android:top="120dp"
+        android:bottom="120dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</layer-list>

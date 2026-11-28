@@ -112,7 +112,7 @@ class ScannerOverlayView @JvmOverloads constructor(
     }
 
     private fun drawCorners(canvas: Canvas, rect: RectF) {
-        val { left, top, right, bottom } = rect
+        val left = rect.left; val top = rect.top; val right = rect.right; val bottom = rect.bottom
         val length = cornerLength
 
         // Top-left

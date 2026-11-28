@@ -1,7 +1,7 @@
 package com.example.barcodescanner.model
 
 import android.os.Parcelable
-import com.google.mlkit.vision.barcode.Barcode
+import com.google.mlkit.vision.barcode.common.Barcode
 import kotlinx.android.parcel.Parcelize
 
 /**

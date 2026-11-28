@@ -65,7 +65,7 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.8.2")
 
     // CameraX
-    def camerax_version = "1.3.3"
+    val camerax_version = "1.3.3"
     implementation("androidx.camera:camera-core:${camerax_version}")
     implementation("androidx.camera:camera-camera2:${camerax_version}")
     implementation("androidx.camera:camera-lifecycle:${camerax_version}")

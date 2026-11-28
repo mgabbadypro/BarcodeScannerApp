@@ -59,7 +59,7 @@ class ResultActivity : AppCompatActivity() {
     }
 
     private fun getBarcodeResult() {
-        barcodeResult = intent.getParcelableExtra("barcode_result")
+        barcodeResult = intent.getSerializableExtra("barcode_result") as? BarcodeResult
     }
 
     private fun displayBarcodeData() {
@@ -84,10 +84,7 @@ class ResultActivity : AppCompatActivity() {
             }
 
             // Corner points
-            result.cornerPoints?.let { points ->
-                cornerPointsContainer.visibility = View.VISIBLE
-                tvCornerPoints.text = points.joinToString("\n") { "(x: ${it.x}, y: ${it.y})" }
-            }
+          
         }
     }
 

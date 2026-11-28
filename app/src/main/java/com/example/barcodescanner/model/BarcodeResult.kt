@@ -1,4 +1,3 @@
-kotlin
 package com.example.barcodescanner.model
 
 import com.google.mlkit.vision.barcode.common.Barcode
@@ -76,7 +75,7 @@ data class BarcodeResult(
                     email.address?.let { v -> data.add("بريد ${index + 1}" to v) }
                 }
                 it.addresses.forEachIndexed { index, address ->
-                    address.addressLines.joinToString(", ").takeIf { it.isNotEmpty() }?.let { v -> data.add("عنوان ${index + 1}" to v) }
+                    address.addressLines.joinToString(", ").takeIf { s -> s.isNotEmpty() }?.let { v -> data.add("عنوان ${index + 1}" to v) }
                 }
                 it.urls.forEachIndexed { index, url ->
                     data.add("رابط ${index + 1}" to url)

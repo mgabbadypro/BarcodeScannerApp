@@ -2,11 +2,8 @@ package com.example.barcodescanner.model
 
 import android.os.Parcelable
 import com.google.mlkit.vision.barcode.common.Barcode
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
-/**
- * Wrapper class for barcode result data to pass between activities
- */
 @Parcelize
 data class BarcodeResult(
     val format: Int,
@@ -16,7 +13,6 @@ data class BarcodeResult(
     val cornerPoints: Array<android.graphics.Point>?,
     val displayValue: String?,
     val valueType: Int,
-    // Parsed data fields
     val email: Barcode.Email? = null,
     val phone: Barcode.Phone? = null,
     val url: Barcode.UrlBookmark? = null,
@@ -65,41 +61,32 @@ data class BarcodeResult(
                 Barcode.FORMAT_CODE_93 -> "Code 93"
                 Barcode.FORMAT_CODE_128 -> "Code 128"
                 Barcode.FORMAT_ITF -> "ITF"
-                Barcode.FORMAT_ISBN -> "ISBN"
                 else -> "غير معروف"
             }
         }
     }
 
-    /**
-     * Get all parsed data as a list of key-value pairs for display
-     */
     fun getParsedData(): List<Pair<String, String>> {
         val data = mutableListOf<Pair<String, String>>()
-
         email?.let {
             it.address?.let { data.add("البريد الإلكتروني" to it) }
             it.subject?.let { data.add("الموضوع" to it) }
             it.body?.let { data.add("النص" to it) }
             it.type?.let { data.add("النوع" to getEmailTypeName(it)) }
         }
-
         phone?.let {
             it.number?.let { data.add("رقم الهاتف" to it) }
             it.type?.let { data.add("النوع" to getPhoneTypeName(it)) }
         }
-
         url?.let {
             it.url?.let { data.add("الرابط" to it) }
             it.title?.let { data.add("العنوان" to it) }
         }
-
         wifi?.let {
             it.ssid?.let { data.add("اسم الشبكة (SSID)" to it) }
             it.password?.let { data.add("كلمة المرور" to it) }
             it.encryptionType?.let { data.add("نوع التشفير" to getWifiEncryptionName(it)) }
         }
-
         contactInfo?.let {
             it.name?.formattedName?.let { data.add("الاسم" to it) }
             it.phones?.forEachIndexed { index, phone ->
@@ -117,7 +104,6 @@ data class BarcodeResult(
             it.organization?.let { data.add("المنظمة" to it) }
             it.title?.let { data.add("المنصب" to it) }
         }
-
         calendarEvent?.let {
             it.summary?.let { data.add("العنوان" to it) }
             it.description?.let { data.add("الوصف" to it) }
@@ -126,17 +112,14 @@ data class BarcodeResult(
             it.start?.let { data.add("البدء" to it.toString()) }
             it.end?.let { data.add("النهاية" to it.toString()) }
         }
-
         sms?.let {
             it.phoneNumber?.let { data.add("الرقم" to it) }
             it.message?.let { data.add("الرسالة" to it) }
         }
-
         geoPoint?.let {
             data.add("خط العرض" to it.lat.toString())
             data.add("خط الطول" to it.lng.toString())
         }
-
         driverLicense?.let {
             it.firstName?.let { data.add("الاسم الأول" to it) }
             it.lastName?.let { data.add("الاسم الأخير" to it) }
@@ -152,34 +135,27 @@ data class BarcodeResult(
             it.expiryDate?.let { data.add("تاريخ الانتهاء" to it) }
             it.issueDate?.let { data.add("تاريخ الإصدار" to it) }
         }
-
         return data
     }
 
-    private fun getEmailTypeName(type: Int): String {
-        return when (type) {
-            Barcode.Email.TYPE_HOME -> "منزلي"
-            Barcode.Email.TYPE_WORK -> "عمل"
-            else -> "غير معروف"
-        }
+    private fun getEmailTypeName(type: Int): String = when (type) {
+        Barcode.Email.TYPE_HOME -> "منزلي"
+        Barcode.Email.TYPE_WORK -> "عمل"
+        else -> "غير معروف"
     }
 
-    private fun getPhoneTypeName(type: Int): String {
-        return when (type) {
-            Barcode.Phone.TYPE_HOME -> "منزلي"
-            Barcode.Phone.TYPE_WORK -> "عمل"
-            Barcode.Phone.TYPE_MOBILE -> "جوال"
-            Barcode.Phone.TYPE_FAX -> "فاكس"
-            else -> "غير معروف"
-        }
+    private fun getPhoneTypeName(type: Int): String = when (type) {
+        Barcode.Phone.TYPE_HOME -> "منزلي"
+        Barcode.Phone.TYPE_WORK -> "عمل"
+        Barcode.Phone.TYPE_MOBILE -> "جوال"
+        Barcode.Phone.TYPE_FAX -> "فاكس"
+        else -> "غير معروف"
     }
 
-    private fun getWifiEncryptionName(type: Int): String {
-        return when (type) {
-            Barcode.WiFi.ENCRYPTION_TYPE_WPA -> "WPA"
-            Barcode.WiFi.ENCRYPTION_TYPE_WEP -> "WEP"
-            Barcode.WiFi.ENCRYPTION_TYPE_OPEN -> "مفتوح (بدون تشفير)"
-            else -> "غير معروف"
-        }
+    private fun getWifiEncryptionName(type: Int): String = when (type) {
+        Barcode.WiFi.TYPE_WPA -> "WPA"
+        Barcode.WiFi.TYPE_WEP -> "WEP"
+        Barcode.WiFi.TYPE_OPEN -> "مفتوح (بدون تشفير)"
+        else -> "غير معروف"
     }
 }

@@ -170,13 +170,12 @@ class ResultActivity : AppCompatActivity() {
 
     private fun setupClickListeners() {
         btnCopyContent.setOnClickListener {
-            barcodeResult?.rawValue?.let { copyToClipboard(it) }
-        }
+            barcodeResult?.let { copyToClipboard(it.rawValue) }
 
-        btnShare.setOnClickListener {
-            barcodeResult?.rawValue?.let { shareContent(it) }
         }
-
+  btnShare.setOnClickListener {
+            barcodeResult?.let { shareContent(it.rawValue) }
+        }
         btnScanAgain.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
